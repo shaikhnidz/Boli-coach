@@ -1,0 +1,12 @@
+{
+  "name": "boli-coach",
+  "version": "1.0.0",
+  "description": "Voice-first pronunciation and clarity prototype for regional Indian speakers (Scaler x Wispr Flow)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
