@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boli Coach — Regional Pronunciation &amp; Clarity Prototype</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #182026;
+      --muted: #55626e;
+      --accent: #0f5c5c;
+      --accent-soft: #e6f2f2;
+      --warn-bg: #fff6e5;
+      --warn-border: #e5b869;
+      --border: #dfe4e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .key-banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 13px;
+      color: #4a3510;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: 1fr 1.15fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin: 12px 0 6px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c7d0d8;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .region-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafb;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .drill-box {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .target-word {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .phrase {
+      font-size: 14px;
+      color: var(--ink);
+      margin: 6px 0 0;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e9eef2;
+      color: var(--ink);
+    }
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fcfdfd;
+    }
+    .score {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .footer-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Scaler × Wispr Flow Prototype</div>
+      <h1>Boli Coach</h1>
+      <p class="sub">
+        Voice-first pronunciation and clarity coach for regional Indian speakers — Marathi, Gujarati,
+        North India (UP, Bihar &amp; belt), Assamese, South India, and beyond.
+      </p>
+      <div id="keyBanner" class="key-banner">Checking environment status...</div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Choose Speaker Background &amp; Sound</h2>
+        <label for="regionSelect">Regional Base</label>
+        <select id="regionSelect"></select>
+        <div id="regionNote" class="region-note"></div>
+
+        <label for="drillSelect">Pronunciation Focus</label>
+        <select id="drillSelect"></select>
+
+        <div class="drill-box">
+          <div id="soundPair" style="font-size:13px;font-weight:600;color:#0f5c5c;"></div>
+          <div id="targetWord" class="target-word"></div>
+          <div id="drillPhrase" class="phrase"></div>
+          <p id="drillCue" style="font-size:13px;margin:10px 0 0;color:#23303a;"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Speak or Type &amp; Get Coaching</h2>
+        <p class="sub" style="font-size:13px;">
+          Use your browser microphone (when supported), type a sample utterance, or click a quick test word.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" id="micBtn" class="btn-secondary">Speak Aloud (Mic)</button>
+          <button type="button" id="listenBtn" class="btn-secondary">Hear Model Read</button>
+        </div>
+
+        <label for="spokenInput">Spoken / Attempt Text</label>
+        <input id="spokenInput" type="text" placeholder="e.g., division, revision, confusion, zero" />
+
+        <div class="btn-row">
+          <button type="button" id="checkBtn" class="btn-primary">Check Pronunciation</button>
+          <button type="button" id="sampleBtn" class="btn-secondary">Fill Sample Attempt</button>
+        </div>
+
+        <div id="resultBox" class="result-box">
+          <div style="font-size:13px;color:#55626e;">Ready for practice</div>
+          <div class="score">-- / 100</div>
+          <p style="margin:6px 0 0;font-size:14px;">
+            Select a regional background and pronunciation focus, then test a phrase to see feedback.
+          </p>
+        </div>
+
+        <div class="footer-note">
+          Tip: Works with zero API keys set. If a Wispr Flow or AI key is configured in your environment,
+          it can be connected cleanly without changing the main screen.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      drills: [],
+      profiles: [],
+      selectedRegion: "marathi",
+      selectedDrillId: "zh-division"
+    };
+
+    const regionSelect = document.getElementById("regionSelect");
+    const drillSelect = document.getElementById("drillSelect");
+    const regionNote = document.getElementById("regionNote");
+    const soundPair = document.getElementById("soundPair");
+    const targetWord = document.getElementById("targetWord");
+    const drillPhrase = document.getElementById("drillPhrase");
+    const drillCue = document.getElementById("drillCue");
+    const spokenInput = document.getElementById("spokenInput");
+    const resultBox = document.getElementById("resultBox");
+    const keyBanner = document.getElementById("keyBanner");
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        keyBanner.textContent = data.keyNotice;
+      } catch (err) {
+        keyBanner.textContent = "API key not set — running in local demo mode.";
+      }
+    }
+
+    async function loadDrills(region) {
+      const res = await fetch(`/api/drills?region=${encodeURIComponent(region)}`);
+      const data = await res.json();
+      state.profiles = data.profiles || [];
+      state.drills = data.drills || [];
+
+      regionSelect.innerHTML = state.profiles
+        .map((p) => `<option value="${p.id}" ${p.id === region ? "selected" : ""}>${p.label}</option>`)
+        .join("");
+
+      if (!state.drills.some((d) => d.id === state.selectedDrillId) && state.drills.length) {
+        state.selectedDrillId = state.drills[0].id;
+      }
+
+      drillSelect.innerHTML = state.drills
+        .map((d) => `<option value="${d.id}" ${d.id === state.selectedDrillId ? "selected" : ""}>${d.soundPair} — "${d.targetWord}"</option>`)
+        .join("");
+
+      regionNote.textContent = data.profile ? data.profile.note : "";
+      renderCurrentDrill();
+    }
+
+    function getCurrentDrill() {
+      return state.drills.find((d) => d.id === state.selectedDrillId) || state.drills[0];
+    }
+
+    function renderCurrentDrill() {
+      const drill = getCurrentDrill();
+      if (!drill) return;
+      soundPair.textContent = `${drill.soundPair} (${drill.scriptHint})`;
+      targetWord.textContent = drill.targetWord;
+      drillPhrase.textContent = `Practice sentence: "${drill.phrase}"`;
+      drillCue.textContent = `Coaching cue: ${drill.cue}`;
+    }
+
+    async function evaluateAttempt() {
+      const drill = getCurrentDrill();
+      const res = await fetch("/api/evaluate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          drillId: drill ? drill.id : state.selectedDrillId,
+          spokenText: spokenInput.value,
+          region: state.selectedRegion
+        })
+      });
+      const data = await res.json();
+      resultBox.innerHTML = `
+        <div style="font-size:13px;font-weight:600;color:#55626e;">${data.status} · ${data.region}</div>
+        <div class="score">${data.score} / 100</div>
+        <div style="font-size:13px;color:#55626e;margin-top:4px;">Heard / Entered: "${data.heardText}"</div>
+        <p style="margin:8px 0 0;font-size:14px;">${data.feedback}</p>
+      `;
+    }
+
+    regionSelect.addEventListener("change", (e) => {
+      state.selectedRegion = e.target.value;
+      loadDrills(state.selectedRegion);
+    });
+
+    drillSelect.addEventListener("change", (e) => {
+      state.selectedDrillId = e.target.value;
+      renderCurrentDrill();
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", evaluateAttempt);
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      const drill = getCurrentDrill();
+      spokenInput.value = drill ? drill.phrase : "division";
+      evaluateAttempt();
+    });
+
+    document.getElementById("listenBtn").addEventListener("click", () => {
+      const drill = getCurrentDrill();
+      if (!drill || !("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(`${drill.targetWord}. ${drill.phrase}`);
+      utter.lang = "en-IN";
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("micBtn").addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        resultBox.innerHTML = `
+          <div style="font-size:13px;font-weight:600;color:#55626e;">Browser Mic Fallback</div>
+          <p style="margin:6px 0 0;font-size:14px;">
+            Speech recognition isn't active in this browser window—type or click "Fill Sample Attempt" and press Check Pronunciation.
+          </p>
+        `;
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "en-IN";
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        spokenInput.value = transcript;
+        evaluateAttempt();
+      };
+      rec.start();
+    });
+
+    loadHealth();
+    loadDrills(state.selectedRegion);
+  </script>
+</body>
+</html>
